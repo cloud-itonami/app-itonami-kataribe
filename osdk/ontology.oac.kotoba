@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kataribe
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kataribepresspublishingtranslation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kataribe")
+  (:iri-base "https://itonami.cloud/ns/kataribe-press-publishing-translation#")
+
+  (class :kataribe-press-publishing-translation/CommunityChronicle
+    (:extends [:kotoba/Resource])
+    (:implements [:kataribe-press-publishing-translation/DomainGovernedArtifact])
+    (:primary-key :kataribe-press-publishing-translation/entityId)
+    (:required [:kataribe-press-publishing-translation/entityId :kataribe-press-publishing-translation/communitySiteId :kataribe-press-publishing-translation/quarterLabel :kataribe-press-publishing-translation/draftedAt :kataribe-press-publishing-translation/attestedAt :kataribe-press-publishing-translation/isPublished])
+    (:invariant "A CommunityChronicle may only transition to isPublished=true when its attestedAt is non-null and a valid LexiconAttestation exists for the c")
+    (:meaning "Governance gate ensuring community chronicles pass attestation before publication"))
+
+  (class :kataribe-press-publishing-translation/DoctrineCommentary
+    (:extends [:kotoba/Resource])
+    (:implements [:kataribe-press-publishing-translation/DomainGovernedArtifact])
+    (:primary-key :kataribe-press-publishing-translation/entityId)
+    (:required [:kataribe-press-publishing-translation/entityId :kataribe-press-publishing-translation/doctrineReference :kataribe-press-publishing-translation/commentaryTitle :kataribe-press-publishing-translation/draftedAt :kataribe-press-publishing-translation/publishedAt :kataribe-press-publishing-translation/isWellbecoming])
+    (:invariant "A TranslationRecord may only be distributed when isAttested=true and a valid LexiconAttestation exists for the translationAttestation lexico")
+    (:meaning "Governance gate ensuring translations are attested before distribution"))
+
+  (class :kataribe-press-publishing-translation/TranslationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kataribe-press-publishing-translation/DomainGovernedArtifact])
+    (:primary-key :kataribe-press-publishing-translation/entityId)
+    (:required [:kataribe-press-publishing-translation/entityId :kataribe-press-publishing-translation/sourceLanguage :kataribe-press-publishing-translation/targetLanguage :kataribe-press-publishing-translation/sourceArtifactId :kataribe-press-publishing-translation/translatedAt :kataribe-press-publishing-translation/isAttested])
+    (:invariant "A WhistleblowerReport may only have reviewOutcome set when isReviewed=true and a valid LexiconAttestation exists for the silenKataribeReview")
+    (:meaning "Governance gate ensuring whistleblower reports undergo silenKataribeReview"))
+
+  (class :kataribe-press-publishing-translation/WhistleblowerReport
+    (:extends [:kotoba/Resource])
+    (:implements [:kataribe-press-publishing-translation/DomainGovernedArtifact])
+    (:primary-key :kataribe-press-publishing-translation/entityId)
+    (:required [:kataribe-press-publishing-translation/entityId :kataribe-press-publishing-translation/reportCategory :kataribe-press-publishing-translation/submittedAt :kataribe-press-publishing-translation/isReviewed :kataribe-press-publishing-translation/reviewOutcome])
+    (:invariant "No artifact may be published to a PublicationChannel where isActive=false.")
+    (:meaning "Governance gate ensuring publication channels have active consent"))
+
+  (class :kataribe-press-publishing-translation/PublicationChannel
+    (:extends [:kotoba/Resource])
+    (:implements [:kataribe-press-publishing-translation/DomainGovernedArtifact])
+    (:primary-key :kataribe-press-publishing-translation/entityId)
+    (:required [:kataribe-press-publishing-translation/entityId :kataribe-press-publishing-translation/channelName :kataribe-press-publishing-translation/channelType :kataribe-press-publishing-translation/isActive :kataribe-press-publishing-translation/registeredAt])
+    (:invariant "A DoctrineCommentary may only have isWellbecoming=true when publishedAt is non-null and a valid LexiconAttestation exists for the doctrineCo")
+    (:meaning "Governance gate ensuring doctrine commentaries achieve Wellbecoming status"))
+
+  (class :kataribe-press-publishing-translation/LexiconAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:kataribe-press-publishing-translation/DomainGovernedArtifact])
+    (:primary-key :kataribe-press-publishing-translation/entityId)
+    (:required [:kataribe-press-publishing-translation/entityId :kataribe-press-publishing-translation/lexiconName :kataribe-press-publishing-translation/attestedBy :kataribe-press-publishing-translation/attestedAt :kataribe-press-publishing-translation/isValid])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A formal attestation record tied to a specific lexicon (communityChronicleAttestation, translationAttestation, etc.) confirming compliance with governance gates."))
+
+  (relation :kataribe-press-publishing-translation/chroniclePublishedOnChannel
+    (:from :kataribe-press-publishing-translation/CommunityChronicle)
+    (:to :kataribe-press-publishing-translation/PublicationChannel)
+    (:foreign-key :kataribe-press-publishing-translation/entityId))
+
+  (relation :kataribe-press-publishing-translation/commentaryAttestedByLexicon
+    (:from :kataribe-press-publishing-translation/DoctrineCommentary)
+    (:to :kataribe-press-publishing-translation/LexiconAttestation)
+    (:foreign-key :kataribe-press-publishing-translation/entityId))
+
+  (relation :kataribe-press-publishing-translation/translationDerivedFromChronicle
+    (:from :kataribe-press-publishing-translation/TranslationRecord)
+    (:to :kataribe-press-publishing-translation/CommunityChronicle)
+    (:foreign-key :kataribe-press-publishing-translation/entityId))
+
+  (relation :kataribe-press-publishing-translation/whistleblowerReportReviewedByLexicon
+    (:from :kataribe-press-publishing-translation/WhistleblowerReport)
+    (:to :kataribe-press-publishing-translation/LexiconAttestation)
+    (:foreign-key :kataribe-press-publishing-translation/entityId))
+
+  (relation :kataribe-press-publishing-translation/commentaryPublishedOnChannel
+    (:from :kataribe-press-publishing-translation/DoctrineCommentary)
+    (:to :kataribe-press-publishing-translation/PublicationChannel)
+    (:foreign-key :kataribe-press-publishing-translation/entityId))
+
+  (action :kataribe-press-publishing-translation/draft-community-chronicle
+    (:target :kataribe-press-publishing-translation/CommunityChronicle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new quarterly community chronicle draft for a specified community site, setting draftedAt and marking isPublished as false."))
+
+  (action :kataribe-press-publishing-translation/attest-chronicle
+    (:target :kataribe-press-publishing-translation/CommunityChronicle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility."))
+
+  (action :kataribe-press-publishing-translation/submit-whistleblower-report
+    (:target :kataribe-press-publishing-translation/WhistleblowerReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false."))
+
+  (action :kataribe-press-publishing-translation/publish-doctrine-commentary
+    (:target :kataribe-press-publishing-translation/DoctrineCommentary)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming."))
+
+  (action :kataribe-press-publishing-translation/complete-translation-attestation
+    (:target :kataribe-press-publishing-translation/TranslationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply the translationAttestation lexicon to a completed translation, recording translatedAt and setting isAttested to true."))
+
+)
