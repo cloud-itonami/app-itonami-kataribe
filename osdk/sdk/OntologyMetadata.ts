@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/kataribe-press-publishing-translation-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/kataribe-press-translation-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-kataribe-v1';
 /**

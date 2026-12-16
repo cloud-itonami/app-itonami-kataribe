@@ -8,29 +8,35 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace attestChronicle {
+export namespace activatePublicationChannel {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestedAt: {
-      displayName: 'AttestedAt';
+    activatedAt: {
+      displayName: 'ActivatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    communitySiteId: {
-      displayName: 'CommunitySiteId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    channelName: {
+      displayName: 'ChannelName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    channelType: {
+      displayName: 'ChannelType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    draftedAt: {
-      displayName: 'DraftedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -59,16 +65,22 @@ export namespace attestChronicle {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    quarterLabel: {
-      displayName: 'QuarterLabel';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +98,18 @@ export namespace attestChronicle {
   };
 
   /**
-   * Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility.
+   * Activate a publication channel for distribution of kataribe artifacts.
    */
   export interface Params {
-    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly communitySiteId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly channelName: ActionParam.PrimitiveType<'string'>;
+
+    readonly channelType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly draftedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +119,11 @@ export namespace attestChronicle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly quarterLabel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace attestChronicle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility.
+     * Activate a publication channel for distribution of kataribe artifacts.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: attestChronicle.Params,
+      args: activatePublicationChannel.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<attestChronicle.Params>,
+      args: ReadonlyArray<activatePublicationChannel.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility.
+ * Activate a publication channel for distribution of kataribe artifacts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
- * @param {ActionParam.PrimitiveType<"string">} communitySiteId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} channelName
+ * @param {ActionParam.PrimitiveType<"string">} channelType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} draftedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} quarterLabel
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface attestChronicle extends ActionDefinition<attestChronicle.Signatures> {
+export interface activatePublicationChannel extends ActionDefinition<activatePublicationChannel.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'attestChronicle';
-    description: 'Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility.';
-    displayName: 'Attest Community Chronicle';
+    apiName: 'activatePublicationChannel';
+    description: 'Activate a publication channel for distribution of kataribe artifacts.';
+    displayName: 'Activate Publication Channel';
     modifiedEntities: {
-      CommunityChronicle: {
+      PublicationChannel: {
         created: true;
         modified: false;
       };
     };
-    parameters: attestChronicle.ParamsDefinition;
-    rid: 'ri.action.attest-chronicle';
+    parameters: activatePublicationChannel.ParamsDefinition;
+    rid: 'ri.action.activate-publication-channel';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'attest-chronicle';
+    unsanitizedApiName: 'activate-publication-channel';
 
-    signatures: attestChronicle.Signatures;
+    signatures: activatePublicationChannel.Signatures;
   };
-  apiName: 'attestChronicle';
+  apiName: 'activatePublicationChannel';
   type: 'action';
-  unsanitizedApiName: 'attest-chronicle';
+  unsanitizedApiName: 'activate-publication-channel';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const attestChronicle: attestChronicle = {
-  apiName: 'attestChronicle',
+export const activatePublicationChannel: activatePublicationChannel = {
+  apiName: 'activatePublicationChannel',
   type: 'action',
-  unsanitizedApiName: 'attest-chronicle',
+  unsanitizedApiName: 'activate-publication-channel',
   osdkMetadata: $osdkMetadata,
 };

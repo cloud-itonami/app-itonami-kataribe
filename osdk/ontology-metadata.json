@@ -1,31 +1,49 @@
 {
   "actionTypes": {
-    "attest-chronicle": {
-      "apiName": "attest-chronicle",
-      "description": "Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility.",
-      "displayName": "Attest Community Chronicle",
+    "activate-publication-channel": {
+      "apiName": "activate-publication-channel",
+      "description": "Activate a publication channel for distribution of kataribe artifacts.",
+      "displayName": "Activate Publication Channel",
       "operations": [
         {
-          "objectTypeApiName": "CommunityChronicle",
+          "objectTypeApiName": "PublicationChannel",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "attestedAt": {
+        "activatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AttestedAt",
+          "displayName": "ActivatedAt",
           "required": false,
           "typeClasses": []
         },
-        "communitySiteId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommunitySiteId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "channelName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChannelName",
+          "required": true,
+          "typeClasses": []
+        },
+        "channelType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChannelType",
           "required": true,
           "typeClasses": []
         },
@@ -35,15 +53,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "draftedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DraftedAt",
           "required": true,
           "typeClasses": []
         },
@@ -127,22 +136,31 @@
             }
           }
         },
-        "isPublished": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
-          "required": false,
+          "displayName": "IsActive",
+          "required": true,
           "typeClasses": []
         },
-        "quarterLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QuarterLabel",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -164,12 +182,12 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.attest-chronicle",
+      "rid": "ri.action.activate-publication-channel",
       "status": "ACTIVE"
     },
     "complete-translation-attestation": {
       "apiName": "complete-translation-attestation",
-      "description": "Apply the translationAttestation lexicon to a completed translation, recording translatedAt and setting isAttested to true.",
+      "description": "Mark a translation record as formally attested after review completion.",
       "displayName": "Complete Translation Attestation",
       "operations": [
         {
@@ -178,6 +196,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,13 +321,22 @@
           "required": false,
           "typeClasses": []
         },
-        "sourceArtifactId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceArtifactId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceLanguage": {
@@ -294,6 +348,15 @@
           "required": true,
           "typeClasses": []
         },
+        "sourceObjectId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceObjectId",
+          "required": true,
+          "typeClasses": []
+        },
         "targetLanguage": {
           "dataType": {
             "type": "string"
@@ -301,15 +364,6 @@
           "description": "",
           "displayName": "TargetLanguage",
           "required": true,
-          "typeClasses": []
-        },
-        "translatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "TranslatedAt",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "draft-community-chronicle": {
       "apiName": "draft-community-chronicle",
-      "description": "Initiate a new quarterly community chronicle draft for a specified community site, setting draftedAt and marking isPublished as false.",
+      "description": "Initiate a new quarterly community chronicle draft for a specified community site.",
       "displayName": "Draft Community Chronicle",
       "operations": [
         {
@@ -345,13 +399,22 @@
         }
       ],
       "parameters": {
-        "attestedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AttestedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "chronicleTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChronicleTitle",
+          "required": true,
           "typeClasses": []
         },
         "communitySiteId": {
@@ -378,6 +441,200 @@
           },
           "description": "",
           "displayName": "DraftedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isAttested": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAttested",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "quarterLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuarterLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "wordCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WordCount",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.draft-community-chronicle",
+      "status": "ACTIVE"
+    },
+    "publish-doctrine-commentary": {
+      "apiName": "publish-doctrine-commentary",
+      "description": "Submit a doctrine commentary for publication through the kataribe press pipeline, subject to consent and channel gates.",
+      "displayName": "Publish Doctrine Commentary",
+      "operations": [
+        {
+          "objectTypeApiName": "DoctrineCommentary",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "commentaryTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CommentaryTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "doctrinalTradition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DoctrinalTradition",
           "required": true,
           "typeClasses": []
         },
@@ -470,170 +727,12 @@
           "required": false,
           "typeClasses": []
         },
-        "quarterLabel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QuarterLabel",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.draft-community-chronicle",
-      "status": "ACTIVE"
-    },
-    "publish-doctrine-commentary": {
-      "apiName": "publish-doctrine-commentary",
-      "description": "Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming.",
-      "displayName": "Publish Doctrine Commentary",
-      "operations": [
-        {
-          "objectTypeApiName": "DoctrineCommentary",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "commentaryTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CommentaryTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "doctrineReference": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DoctrineReference",
-          "required": true,
-          "typeClasses": []
-        },
-        "draftedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DraftedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isWellbecoming": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsWellbecoming",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -643,6 +742,24 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReviewScore",
           "required": false,
           "typeClasses": []
         },
@@ -668,17 +785,44 @@
       "rid": "ri.action.publish-doctrine-commentary",
       "status": "ACTIVE"
     },
-    "submit-whistleblower-report": {
-      "apiName": "submit-whistleblower-report",
-      "description": "Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false.",
-      "displayName": "Submit Whistleblower Report",
+    "record-lexicon-attestation": {
+      "apiName": "record-lexicon-attestation",
+      "description": "Create a formal attestation binding a lexicon entry to a validated publication artifact.",
+      "displayName": "Record Lexicon Attestation",
       "operations": [
         {
-          "objectTypeApiName": "WhistleblowerReport",
+          "objectTypeApiName": "LexiconAttestation",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "attestationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AttestationCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "attestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,30 +912,215 @@
             }
           }
         },
-        "isReviewed": {
+        "isAttested": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsReviewed",
+          "displayName": "IsAttested",
           "required": true,
           "typeClasses": []
         },
-        "reportCategory": {
+        "lexiconEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportCategory",
+          "displayName": "LexiconEntryId",
           "required": true,
           "typeClasses": []
         },
-        "reviewOutcome": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewOutcome",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-lexicon-attestation",
+      "status": "ACTIVE"
+    },
+    "submit-whistleblower-report": {
+      "apiName": "submit-whistleblower-report",
+      "description": "File a new whistleblower report through the chigiri.ipLicenseClaim channel.",
+      "displayName": "Submit Whistleblower Report",
+      "operations": [
+        {
+          "objectTypeApiName": "WhistleblowerReport",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isAcknowledged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAcknowledged",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportSummary",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": false,
           "typeClasses": []
         },
@@ -829,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kataribe under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CommunityChronicle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -951,7 +1272,7 @@
           "apiName": "chronicles",
           "cardinality": "MANY",
           "displayName": "chronicles",
-          "linkTypeRid": "ri.CommunityChronicle.chronicle-published-on-channel.PublicationChannel",
+          "linkTypeRid": "ri.CommunityChronicle.chronicle-published-on.PublicationChannel",
           "objectTypeApiName": "PublicationChannel",
           "status": "ACTIVE"
         },
@@ -960,8 +1281,26 @@
           "cardinality": "ONE",
           "displayName": "sourceChronicle",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TranslationRecord.translation-derived-from-chronicle.CommunityChronicle",
+          "linkTypeRid": "ri.TranslationRecord.translation-of.CommunityChronicle",
           "objectTypeApiName": "TranslationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kataribe-press-translation-to-repository-anchor.CommunityChronicle",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kataribe-press-translation-to-canonical-parent.CommunityChronicle",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1308,7 @@
         "aliases": [],
         "apiName": "CommunityChronicle",
         "datasources": [],
-        "description": "A per-community-site quarterly historical record drafted and attested by kataribe, subject to channel and consent gates.",
+        "description": "Per-community-site quarterly historical record drafted and attested by kataribe actors.",
         "displayName": "Community Chronicle",
         "icon": {
           "color": "#2D72D2",
@@ -979,12 +1318,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AttestedAt",
-            "rid": "ri.CommunityChronicle.attestedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunityChronicle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chronicleTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChronicleTitle",
+            "rid": "ri.CommunityChronicle.chronicleTitle",
             "status": {
               "type": "active"
             },
@@ -1075,12 +1426,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isAttested": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.CommunityChronicle.isPublished",
+            "displayName": "IsAttested",
+            "rid": "ri.CommunityChronicle.isAttested",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunityChronicle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1093,6 +1456,18 @@
             },
             "displayName": "QuarterLabel",
             "rid": "ri.CommunityChronicle.quarterLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunityChronicle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1122,6 +1497,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wordCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WordCount",
+            "rid": "ri.CommunityChronicle.wordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CommunityChronicle",
@@ -1133,7 +1520,7 @@
     "DoctrineCommentary": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,19 +1529,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestations",
-          "cardinality": "MANY",
-          "displayName": "attestations",
-          "linkTypeRid": "ri.DoctrineCommentary.commentary-attested-by-lexicon.LexiconAttestation",
-          "objectTypeApiName": "LexiconAttestation",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "commentaries",
           "cardinality": "MANY",
           "displayName": "commentaries",
-          "linkTypeRid": "ri.DoctrineCommentary.commentary-published-on-channel.PublicationChannel",
+          "linkTypeRid": "ri.DoctrineCommentary.commentary-published-on.PublicationChannel",
           "objectTypeApiName": "PublicationChannel",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "commentary",
+          "cardinality": "ONE",
+          "displayName": "commentary",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.LexiconAttestation.attestation-for.DoctrineCommentary",
+          "objectTypeApiName": "LexiconAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1162,7 +1550,7 @@
         "aliases": [],
         "apiName": "DoctrineCommentary",
         "datasources": [],
-        "description": "A cross-doctrinal Wellbecoming commentary document published through the kataribe substrate, subject to musubi and Council gates.",
+        "description": "Cross-doctrinal Wellbecoming commentary published through the kataribe press pipeline.",
         "displayName": "Doctrine Commentary",
         "icon": {
           "color": "#2D72D2",
@@ -1172,6 +1560,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DoctrineCommentary.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commentaryTitle": {
             "dataType": {
               "type": "string"
@@ -1196,24 +1596,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "doctrineReference": {
+          "doctrinalTradition": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DoctrineReference",
-            "rid": "ri.DoctrineCommentary.doctrineReference",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "draftedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DraftedAt",
-            "rid": "ri.DoctrineCommentary.draftedAt",
+            "displayName": "DoctrinalTradition",
+            "rid": "ri.DoctrineCommentary.doctrinalTradition",
             "status": {
               "type": "active"
             },
@@ -1268,12 +1656,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isWellbecoming": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsWellbecoming",
-            "rid": "ri.DoctrineCommentary.isWellbecoming",
+            "displayName": "IsPublished",
+            "rid": "ri.DoctrineCommentary.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DoctrineCommentary.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1286,6 +1686,30 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.DoctrineCommentary.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DoctrineCommentary.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReviewScore",
+            "rid": "ri.DoctrineCommentary.reviewScore",
             "status": {
               "type": "active"
             },
@@ -1326,7 +1750,7 @@
     "LexiconAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1335,21 +1759,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "lexiconAttestation",
-          "cardinality": "ONE",
-          "displayName": "lexiconAttestation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DoctrineCommentary.commentary-attested-by-lexicon.LexiconAttestation",
+          "apiName": "attestations",
+          "cardinality": "MANY",
+          "displayName": "attestations",
+          "linkTypeRid": "ri.LexiconAttestation.attestation-for.DoctrineCommentary",
           "objectTypeApiName": "DoctrineCommentary",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "lexiconAttestationRef4",
-          "cardinality": "ONE",
-          "displayName": "lexiconAttestationRef4",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WhistleblowerReport.whistleblower-report-reviewed-by-lexicon.LexiconAttestation",
-          "objectTypeApiName": "WhistleblowerReport",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1771,7 @@
         "aliases": [],
         "apiName": "LexiconAttestation",
         "datasources": [],
-        "description": "A formal attestation record tied to a specific lexicon (communityChronicleAttestation, translationAttestation, etc.) confirming compliance with governance gates.",
+        "description": "Formal attestation record binding a lexicon entry to a validated publication artifact.",
         "displayName": "Lexicon Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1367,6 +1781,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attestationCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AttestationCount",
+            "rid": "ri.LexiconAttestation.attestationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "attestedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1379,12 +1805,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestedBy": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestedBy",
-            "rid": "ri.LexiconAttestation.attestedBy",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LexiconAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1451,24 +1877,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isAttested": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.LexiconAttestation.isValid",
+            "displayName": "IsAttested",
+            "rid": "ri.LexiconAttestation.isAttested",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lexiconName": {
+          "lexiconEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LexiconName",
-            "rid": "ri.LexiconAttestation.lexiconName",
+            "displayName": "LexiconEntryId",
+            "rid": "ri.LexiconAttestation.lexiconEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LexiconAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LexiconAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1509,7 +1959,7 @@
     "PublicationChannel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1522,8 +1972,17 @@
           "cardinality": "ONE",
           "displayName": "channel",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CommunityChronicle.chronicle-published-on-channel.PublicationChannel",
+          "linkTypeRid": "ri.CommunityChronicle.chronicle-published-on.PublicationChannel",
           "objectTypeApiName": "CommunityChronicle",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "channelRef2",
+          "cardinality": "ONE",
+          "displayName": "channelRef2",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DoctrineCommentary.commentary-published-on.PublicationChannel",
+          "objectTypeApiName": "DoctrineCommentary",
           "status": "ACTIVE"
         },
         {
@@ -1531,8 +1990,8 @@
           "cardinality": "ONE",
           "displayName": "channelRef5",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DoctrineCommentary.commentary-published-on-channel.PublicationChannel",
-          "objectTypeApiName": "DoctrineCommentary",
+          "linkTypeRid": "ri.WhistleblowerReport.report-concerns.PublicationChannel",
+          "objectTypeApiName": "WhistleblowerReport",
           "status": "ACTIVE"
         }
       ],
@@ -1540,7 +1999,7 @@
         "aliases": [],
         "apiName": "PublicationChannel",
         "datasources": [],
-        "description": "A registered distribution channel for kataribe artifacts, seeded from registry/channels.seed.edn and governed by consent and signature gates.",
+        "description": "Distribution channel through which kataribe artifacts are published, governed by consent and channel gates.",
         "displayName": "Publication Channel",
         "icon": {
           "color": "#2D72D2",
@@ -1550,6 +2009,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.PublicationChannel.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationChannel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "channelName": {
             "dataType": {
               "type": "string"
@@ -1646,12 +2129,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.PublicationChannel.registeredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationChannel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationChannel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1692,7 +2187,7 @@
     "TranslationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1704,7 +2199,7 @@
           "apiName": "translations",
           "cardinality": "MANY",
           "displayName": "translations",
-          "linkTypeRid": "ri.TranslationRecord.translation-derived-from-chronicle.CommunityChronicle",
+          "linkTypeRid": "ri.TranslationRecord.translation-of.CommunityChronicle",
           "objectTypeApiName": "CommunityChronicle",
           "status": "ACTIVE"
         }
@@ -1713,7 +2208,7 @@
         "aliases": [],
         "apiName": "TranslationRecord",
         "datasources": [],
-        "description": "A multilingual translation artifact produced by kataribe based on community-need assessment, subject to translation attestation.",
+        "description": "Multilingual translation artifact tracking source-to-target language conversion and attestation.",
         "displayName": "Translation Record",
         "icon": {
           "color": "#2D72D2",
@@ -1723,6 +2218,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TranslationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.TranslationRecord.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.TranslationRecord.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1795,12 +2326,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceArtifactId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceArtifactId",
-            "rid": "ri.TranslationRecord.sourceArtifactId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TranslationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TranslationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1819,24 +2362,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetLanguage": {
+          "sourceObjectId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetLanguage",
-            "rid": "ri.TranslationRecord.targetLanguage",
+            "displayName": "SourceObjectId",
+            "rid": "ri.TranslationRecord.sourceObjectId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "translatedAt": {
+          "targetLanguage": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "TranslatedAt",
-            "rid": "ri.TranslationRecord.translatedAt",
+            "displayName": "TargetLanguage",
+            "rid": "ri.TranslationRecord.targetLanguage",
             "status": {
               "type": "active"
             },
@@ -1877,7 +2420,7 @@
     "WhistleblowerReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1886,11 +2429,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewAttestations",
+          "apiName": "reports",
           "cardinality": "MANY",
-          "displayName": "reviewAttestations",
-          "linkTypeRid": "ri.WhistleblowerReport.whistleblower-report-reviewed-by-lexicon.LexiconAttestation",
-          "objectTypeApiName": "LexiconAttestation",
+          "displayName": "reports",
+          "linkTypeRid": "ri.WhistleblowerReport.report-concerns.PublicationChannel",
+          "objectTypeApiName": "PublicationChannel",
           "status": "ACTIVE"
         }
       ],
@@ -1898,7 +2441,7 @@
         "aliases": [],
         "apiName": "WhistleblowerReport",
         "datasources": [],
-        "description": "A confidential report submitted through the chigiri.ipLicenseClaim whistleblower channel, reviewed under silenKataribeReview lexicon.",
+        "description": "Confidential report submitted through the chigiri.ipLicenseClaim whistleblower channel.",
         "displayName": "Whistleblower Report",
         "icon": {
           "color": "#2D72D2",
@@ -1908,6 +2451,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WhistleblowerReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1968,36 +2523,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReviewed": {
+          "isAcknowledged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReviewed",
-            "rid": "ri.WhistleblowerReport.isReviewed",
+            "displayName": "IsAcknowledged",
+            "rid": "ri.WhistleblowerReport.isAcknowledged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportCategory",
-            "rid": "ri.WhistleblowerReport.reportCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WhistleblowerReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewOutcome": {
+          "reportSummary": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewOutcome",
-            "rid": "ri.WhistleblowerReport.reviewOutcome",
+            "displayName": "ReportSummary",
+            "rid": "ri.WhistleblowerReport.reportSummary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WhistleblowerReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.WhistleblowerReport.severityLevel",
             "status": {
               "type": "active"
             },
@@ -2046,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kataribePressTranslationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kataribePressTranslationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kataribe-press-translation-to-repository-anchor.CommunityChronicle",
+          "objectTypeApiName": "CommunityChronicle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kataribePressTranslationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kataribePressTranslationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kataribe-press-translation-to-canonical-parent.CommunityChronicle",
+          "objectTypeApiName": "CommunityChronicle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKataribe",
-    "description": "Ontology for the kataribe (語部) religious-corp press, publishing, and translation substrate within the Tamaki artificial organism, governing community chronicles, doctrine commentary, multilingual tran",
-    "displayName": "Kataribe Ontology",
+    "description": "Governed ontology for the kataribe (語部) religious-corp press, publishing, and translation substrate covering community chronicles, doctrine commentary, multilingual translation, and whistleblower repo",
+    "displayName": "Kataribe Press & Translation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kataribe-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

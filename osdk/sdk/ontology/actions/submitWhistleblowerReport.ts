@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitWhistleblowerReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,35 @@ export namespace submitWhistleblowerReport {
       nullable: false;
       type: 'string';
     };
-    isReviewed: {
-      displayName: 'IsReviewed';
+    isAcknowledged: {
+      displayName: 'IsAcknowledged';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    reportCategory: {
-      displayName: 'ReportCategory';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reportSummary: {
+      displayName: 'ReportSummary';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewOutcome: {
-      displayName: 'ReviewOutcome';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     submittedAt: {
       displayName: 'SubmittedAt';
@@ -80,9 +98,11 @@ export namespace submitWhistleblowerReport {
   };
 
   /**
-   * Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false.
+   * File a new whistleblower report through the chigiri.ipLicenseClaim channel.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,11 +113,15 @@ export namespace submitWhistleblowerReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReviewed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isAcknowledged: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly reportCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewOutcome?: ActionParam.PrimitiveType<'string'> | null;
+    readonly reportSummary: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +133,7 @@ export namespace submitWhistleblowerReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false.
+     * File a new whistleblower report through the chigiri.ipLicenseClaim channel.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitWhistleblowerReport.Params,
@@ -124,20 +148,23 @@ export namespace submitWhistleblowerReport {
 }
 
 /**
- * Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false.
+ * File a new whistleblower report through the chigiri.ipLicenseClaim channel.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isReviewed
- * @param {ActionParam.PrimitiveType<"string">} reportCategory
- * @param {ActionParam.PrimitiveType<"string">} [reviewOutcome]
+ * @param {ActionParam.PrimitiveType<"boolean">} isAcknowledged
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reportSummary
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [severityLevel]
  * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace submitWhistleblowerReport {
 export interface submitWhistleblowerReport extends ActionDefinition<submitWhistleblowerReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitWhistleblowerReport';
-    description: 'Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false.';
+    description: 'File a new whistleblower report through the chigiri.ipLicenseClaim channel.';
     displayName: 'Submit Whistleblower Report';
     modifiedEntities: {
       WhistleblowerReport: {

@@ -1,8 +1,9 @@
 export {
-  attestChronicle,
+  activatePublicationChannel,
   completeTranslationAttestation,
   draftCommunityChronicle,
   publishDoctrineCommentary,
+  recordLexiconAttestation,
   submitWhistleblowerReport,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
@@ -13,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CommunityChronicle,
   DoctrineCommentary,
+  RepositoryAnchor,
   LexiconAttestation,
+  SekaiShushuDomain,
   PublicationChannel,
   TranslationRecord,
   WhistleblowerReport,

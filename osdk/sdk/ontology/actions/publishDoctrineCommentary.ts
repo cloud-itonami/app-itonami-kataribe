@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishDoctrineCommentary {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     commentaryTitle: {
       displayName: 'CommentaryTitle';
       multiplicity: false;
@@ -23,17 +29,11 @@ export namespace publishDoctrineCommentary {
       nullable: false;
       type: 'timestamp';
     };
-    doctrineReference: {
-      displayName: 'DoctrineReference';
+    doctrinalTradition: {
+      displayName: 'DoctrinalTradition';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    draftedAt: {
-      displayName: 'DraftedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +59,35 @@ export namespace publishDoctrineCommentary {
       nullable: false;
       type: 'string';
     };
-    isWellbecoming: {
-      displayName: 'IsWellbecoming';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewScore: {
+      displayName: 'ReviewScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,16 @@ export namespace publishDoctrineCommentary {
   };
 
   /**
-   * Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming.
+   * Submit a doctrine commentary for publication through the kataribe press pipeline, subject to consent and channel gates.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly commentaryTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly doctrineReference: ActionParam.PrimitiveType<'string'>;
-
-    readonly draftedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly doctrinalTradition: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +123,15 @@ export namespace publishDoctrineCommentary {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isWellbecoming?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace publishDoctrineCommentary {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming.
+     * Submit a doctrine commentary for publication through the kataribe press pipeline, subject to consent and channel gates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishDoctrineCommentary.Params,
@@ -132,29 +156,32 @@ export namespace publishDoctrineCommentary {
 }
 
 /**
- * Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming.
+ * Submit a doctrine commentary for publication through the kataribe press pipeline, subject to consent and channel gates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} commentaryTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} doctrineReference
- * @param {ActionParam.PrimitiveType<"timestamp">} draftedAt
+ * @param {ActionParam.PrimitiveType<"string">} doctrinalTradition
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isWellbecoming]
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [reviewScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishDoctrineCommentary extends ActionDefinition<publishDoctrineCommentary.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishDoctrineCommentary';
-    description: 'Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming.';
+    description: 'Submit a doctrine commentary for publication through the kataribe press pipeline, subject to consent and channel gates.';
     displayName: 'Publish Doctrine Commentary';
     modifiedEntities: {
       DoctrineCommentary: {
