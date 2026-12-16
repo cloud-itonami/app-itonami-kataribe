@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LexiconAttestation } from './LexiconAttestation.js';
+import type { PublicationChannel } from './PublicationChannel.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace WhistleblowerReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReviewed'
-    | 'reportCategory'
-    | 'reviewOutcome'
+    | 'isAcknowledged'
+    | 'ontologyVerificationState'
+    | 'reportSummary'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewAttestations: LexiconAttestation.ObjectSet;
+    readonly reports: PublicationChannel.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,33 @@ export namespace WhistleblowerReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsReviewed'
+     *   display name: 'IsAcknowledged'
      */
-    readonly isReviewed: $PropType['boolean'] | undefined;
+    readonly isAcknowledged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewOutcome'
+     *   display name: 'ReportSummary'
      */
-    readonly reviewOutcome: $PropType['string'] | undefined;
+    readonly reportSummary: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface WhistleblowerReport extends $ObjectTypeDefinition {
     strictProps: WhistleblowerReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WhistleblowerReport';
-    description: 'A confidential report submitted through the chigiri.ipLicenseClaim whistleblower channel, reviewed under silenKataribeReview lexicon.';
+    description: 'Confidential report submitted through the chigiri.ipLicenseClaim whistleblower channel.';
     displayName: 'Whistleblower Report';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface WhistleblowerReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewAttestations: $ObjectMetadata.Link<LexiconAttestation, true>;
+      reports: $ObjectMetadata.Link<PublicationChannel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,33 @@ export interface WhistleblowerReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReviewed'
+       *   display name: 'IsAcknowledged'
        */
-      isReviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      reportCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewOutcome'
+       *   display name: 'ReportSummary'
        */
-      reviewOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      reportSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

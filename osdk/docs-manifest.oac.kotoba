@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kataribe
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kataribepresstranslation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kataribe")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 8496)
+    (:md/sha256 "0cb1eb18fadaf1f58e13ecfdf276ca50d0dca5ece75acc889f6ce5651869153e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 2531)
+    (:md/sha256 "da777acccad058f275e758a9a0c9d89865a4f9851716264aba16961418110138"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6457)
+    (:md/sha256 "999cd18f237299ad237fd708d00e5c160ac6e381cda9b742e31b590b38271ff2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 7447)
+    (:md/sha256 "b74d345c08a8a80b5c96d4f93fa60211833d5ab6ad78baeee69b0c6c16678560"))
+
+)

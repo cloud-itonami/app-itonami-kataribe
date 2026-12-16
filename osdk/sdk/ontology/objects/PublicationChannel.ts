@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CommunityChronicle } from './CommunityChronicle.js';
 import type { DoctrineCommentary } from './DoctrineCommentary.js';
+import type { WhistleblowerReport } from './WhistleblowerReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,8 @@ import type {
 
 export namespace PublicationChannel {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'channelName'
     | 'channelType'
     | 'createdAt'
@@ -26,16 +29,30 @@ export namespace PublicationChannel {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'registeredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly channel: $SingleLinkAccessor<CommunityChronicle>;
-    readonly channelRef5: $SingleLinkAccessor<DoctrineCommentary>;
+    readonly channelRef2: $SingleLinkAccessor<DoctrineCommentary>;
+    readonly channelRef5: $SingleLinkAccessor<WhistleblowerReport>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +104,15 @@ export namespace PublicationChannel {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +155,7 @@ export interface PublicationChannel extends $ObjectTypeDefinition {
     strictProps: PublicationChannel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicationChannel';
-    description: 'A registered distribution channel for kataribe artifacts, seeded from registry/channels.seed.edn and governed by consent and signature gates.';
+    description: 'Distribution channel through which kataribe artifacts are published, governed by consent and channel gates.';
     displayName: 'Publication Channel';
     icon: {
       type: 'blueprint';
@@ -141,19 +164,32 @@ export interface PublicationChannel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       channel: $ObjectMetadata.Link<CommunityChronicle, false>;
-      channelRef5: $ObjectMetadata.Link<DoctrineCommentary, false>;
+      channelRef2: $ObjectMetadata.Link<DoctrineCommentary, false>;
+      channelRef5: $ObjectMetadata.Link<WhistleblowerReport, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +241,15 @@ export interface PublicationChannel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

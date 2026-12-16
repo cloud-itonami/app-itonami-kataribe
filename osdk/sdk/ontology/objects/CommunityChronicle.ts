@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PublicationChannel } from './PublicationChannel.js';
 import type { TranslationRecord } from './TranslationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +20,8 @@ import type {
 
 export namespace CommunityChronicle {
   export type PropertyKeys =
-    | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'chronicleTitle'
     | 'communitySiteId'
     | 'createdAt'
     | 'draftedAt'
@@ -26,13 +29,18 @@ export namespace CommunityChronicle {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'isAttested'
+    | 'ontologyVerificationState'
     | 'quarterLabel'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wordCount';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly chronicles: PublicationChannel.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sourceChronicle: $SingleLinkAccessor<TranslationRecord>;
   }
 
@@ -40,9 +48,15 @@ export namespace CommunityChronicle {
     /**
      *   property status: active
      *
-     *   display name: 'AttestedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChronicleTitle'
+     */
+    readonly chronicleTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +102,27 @@ export namespace CommunityChronicle {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsAttested'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isAttested: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'QuarterLabel'
      */
     readonly quarterLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +135,12 @@ export namespace CommunityChronicle {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WordCount'
+     */
+    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +171,7 @@ export interface CommunityChronicle extends $ObjectTypeDefinition {
     strictProps: CommunityChronicle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunityChronicle';
-    description: 'A per-community-site quarterly historical record drafted and attested by kataribe, subject to channel and consent gates.';
+    description: 'Per-community-site quarterly historical record drafted and attested by kataribe actors.';
     displayName: 'Community Chronicle';
     icon: {
       type: 'blueprint';
@@ -148,13 +180,15 @@ export interface CommunityChronicle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       chronicles: $ObjectMetadata.Link<PublicationChannel, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sourceChronicle: $ObjectMetadata.Link<TranslationRecord, false>;
     };
     pluralDisplayName: '';
@@ -164,9 +198,15 @@ export interface CommunityChronicle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChronicleTitle'
+       */
+      chronicleTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +252,27 @@ export interface CommunityChronicle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsAttested'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'QuarterLabel'
        */
       quarterLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +285,12 @@ export interface CommunityChronicle extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WordCount'
+       */
+      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.CommunityChronicle';
     status: 'ACTIVE';

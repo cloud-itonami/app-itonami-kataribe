@@ -17,16 +17,20 @@ import type {
 
 export namespace TranslationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
+    | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAttested'
-    | 'sourceArtifactId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceLanguage'
+    | 'sourceObjectId'
     | 'targetLanguage'
-    | 'translatedAt'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +39,24 @@ export namespace TranslationRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +96,15 @@ export namespace TranslationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SourceArtifactId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceArtifactId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +114,15 @@ export namespace TranslationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'TargetLanguage'
+     *   display name: 'SourceObjectId'
      */
-    readonly targetLanguage: $PropType['string'] | undefined;
+    readonly sourceObjectId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TranslatedAt'
+     *   display name: 'TargetLanguage'
      */
-    readonly translatedAt: $PropType['timestamp'] | undefined;
+    readonly targetLanguage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface TranslationRecord extends $ObjectTypeDefinition {
     strictProps: TranslationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TranslationRecord';
-    description: 'A multilingual translation artifact produced by kataribe based on community-need assessment, subject to translation attestation.';
+    description: 'Multilingual translation artifact tracking source-to-target language conversion and attestation.';
     displayName: 'Translation Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface TranslationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       translations: $ObjectMetadata.Link<CommunityChronicle, true>;
@@ -158,6 +186,24 @@ export interface TranslationRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +243,15 @@ export interface TranslationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceArtifactId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceArtifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +261,15 @@ export interface TranslationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetLanguage'
+       *   display name: 'SourceObjectId'
        */
-      targetLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceObjectId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TranslatedAt'
+       *   display name: 'TargetLanguage'
        */
-      translatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetLanguage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

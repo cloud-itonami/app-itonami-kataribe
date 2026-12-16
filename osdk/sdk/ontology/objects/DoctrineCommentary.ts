@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LexiconAttestation } from './LexiconAttestation.js';
 import type { PublicationChannel } from './PublicationChannel.js';
+import type { LexiconAttestation } from './LexiconAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,34 @@ import type {
 
 export namespace DoctrineCommentary {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'commentaryTitle'
     | 'createdAt'
-    | 'doctrineReference'
-    | 'draftedAt'
+    | 'doctrinalTradition'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWellbecoming'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'reviewScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestations: LexiconAttestation.ObjectSet;
     readonly commentaries: PublicationChannel.ObjectSet;
+    readonly commentary: $SingleLinkAccessor<LexiconAttestation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +61,9 @@ export namespace DoctrineCommentary {
     /**
      *   property status: active
      *
-     *   display name: 'DoctrineReference'
+     *   display name: 'DoctrinalTradition'
      */
-    readonly doctrineReference: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DraftedAt'
-     */
-    readonly draftedAt: $PropType['timestamp'] | undefined;
+    readonly doctrinalTradition: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +91,33 @@ export namespace DoctrineCommentary {
     /**
      *   property status: active
      *
-     *   display name: 'IsWellbecoming'
+     *   display name: 'IsPublished'
      */
-    readonly isWellbecoming: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewScore'
+     */
+    readonly reviewScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface DoctrineCommentary extends $ObjectTypeDefinition {
     strictProps: DoctrineCommentary.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DoctrineCommentary';
-    description: 'A cross-doctrinal Wellbecoming commentary document published through the kataribe substrate, subject to musubi and Council gates.';
+    description: 'Cross-doctrinal Wellbecoming commentary published through the kataribe press pipeline.';
     displayName: 'Doctrine Commentary';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface DoctrineCommentary extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<LexiconAttestation, true>;
       commentaries: $ObjectMetadata.Link<PublicationChannel, true>;
+      commentary: $ObjectMetadata.Link<LexiconAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +203,9 @@ export interface DoctrineCommentary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DoctrineReference'
+       *   display name: 'DoctrinalTradition'
        */
-      doctrineReference: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DraftedAt'
-       */
-      draftedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      doctrinalTradition: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +233,33 @@ export interface DoctrineCommentary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWellbecoming'
+       *   display name: 'IsPublished'
        */
-      isWellbecoming: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewScore'
+       */
+      reviewScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

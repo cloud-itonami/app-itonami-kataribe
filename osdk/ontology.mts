@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kataribe under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objCommunityChronicle = defineObject({
   apiName: "CommunityChronicle",
   displayName: "Community Chronicle",
   pluralDisplayName: "Community Chronicles",
-  description: "A per-community-site quarterly historical record drafted and attested by kataribe, subject to channel and consent gates.",
+  description: "Per-community-site quarterly historical record drafted and attested by kataribe actors.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    chronicleTitle: str(),
     communitySiteId: str(),
     quarterLabel: str(),
     draftedAt: ts(),
-    attestedAt: ts(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isAttested: bool(),
+    wordCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +156,24 @@ export const objDoctrineCommentary = defineObject({
   apiName: "DoctrineCommentary",
   displayName: "Doctrine Commentary",
   pluralDisplayName: "Doctrine Commentarys",
-  description: "A cross-doctrinal Wellbecoming commentary document published through the kataribe substrate, subject to musubi and Council gates.",
+  description: "Cross-doctrinal Wellbecoming commentary published through the kataribe press pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    doctrineReference: str(),
     commentaryTitle: str(),
-    draftedAt: ts(),
+    doctrinalTradition: str(),
     publishedAt: ts(),
-    isWellbecoming: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPublished: bool(),
+    reviewScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +183,7 @@ export const objTranslationRecord = defineObject({
   apiName: "TranslationRecord",
   displayName: "Translation Record",
   pluralDisplayName: "Translation Records",
-  description: "A multilingual translation artifact produced by kataribe based on community-need assessment, subject to translation attestation.",
+  description: "Multilingual translation artifact tracking source-to-target language conversion and attestation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,13 +191,17 @@ export const objTranslationRecord = defineObject({
     entityId: str(),
     sourceLanguage: str(),
     targetLanguage: str(),
-    sourceArtifactId: str(),
-    translatedAt: ts(),
+    sourceObjectId: str(),
+    completedAt: ts(),
     isAttested: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    confidenceScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,20 +211,23 @@ export const objWhistleblowerReport = defineObject({
   apiName: "WhistleblowerReport",
   displayName: "Whistleblower Report",
   pluralDisplayName: "Whistleblower Reports",
-  description: "A confidential report submitted through the chigiri.ipLicenseClaim whistleblower channel, reviewed under silenKataribeReview lexicon.",
+  description: "Confidential report submitted through the chigiri.ipLicenseClaim whistleblower channel.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportCategory: str(),
+    reportSummary: str(),
     submittedAt: ts(),
-    isReviewed: bool(),
-    reviewOutcome: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isAcknowledged: bool(),
+    severityLevel: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,7 +237,7 @@ export const objPublicationChannel = defineObject({
   apiName: "PublicationChannel",
   displayName: "Publication Channel",
   pluralDisplayName: "Publication Channels",
-  description: "A registered distribution channel for kataribe artifacts, seeded from registry/channels.seed.edn and governed by consent and signature gates.",
+  description: "Distribution channel through which kataribe artifacts are published, governed by consent and channel gates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -188,11 +246,14 @@ export const objPublicationChannel = defineObject({
     channelName: str(),
     channelType: str(),
     isActive: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,27 +263,30 @@ export const objLexiconAttestation = defineObject({
   apiName: "LexiconAttestation",
   displayName: "Lexicon Attestation",
   pluralDisplayName: "Lexicon Attestations",
-  description: "A formal attestation record tied to a specific lexicon (communityChronicleAttestation, translationAttestation, etc.) confirming compliance with governance gates.",
+  description: "Formal attestation record binding a lexicon entry to a validated publication artifact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    lexiconName: str(),
-    attestedBy: str(),
+    lexiconEntryId: str(),
     attestedAt: ts(),
-    isValid: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isAttested: bool(),
+    attestationCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkChroniclePublishedOnChannel = defineLink({
-  apiName: "chroniclePublishedOnChannel",
+export const linkChroniclePublishedOn = defineLink({
+  apiName: "chroniclePublishedOn",
   one: {
     object: objCommunityChronicle,
     metadata: {
@@ -244,31 +308,31 @@ export const linkChroniclePublishedOnChannel = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCommentaryAttestedByLexicon = defineLink({
-  apiName: "commentaryAttestedByLexicon",
+export const linkCommentaryPublishedOn = defineLink({
+  apiName: "commentaryPublishedOn",
   one: {
     object: objDoctrineCommentary,
     metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
+      apiName: "commentaries",
+      displayName: "commentaries",
+      pluralDisplayName: "commentaries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLexiconAttestation,
+    object: objPublicationChannel,
     metadata: {
-      apiName: "lexiconAttestation",
-      displayName: "lexiconAttestation",
-      pluralDisplayName: "lexiconAttestation",
+      apiName: "channelRef2",
+      displayName: "channelRef2",
+      pluralDisplayName: "channelRef2",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTranslationDerivedFromChronicle = defineLink({
-  apiName: "translationDerivedFromChronicle",
+export const linkTranslationOf = defineLink({
+  apiName: "translationOf",
   one: {
     object: objTranslationRecord,
     metadata: {
@@ -290,37 +354,37 @@ export const linkTranslationDerivedFromChronicle = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWhistleblowerReportReviewedByLexicon = defineLink({
-  apiName: "whistleblowerReportReviewedByLexicon",
+export const linkAttestationFor = defineLink({
+  apiName: "attestationFor",
   one: {
-    object: objWhistleblowerReport,
+    object: objLexiconAttestation,
     metadata: {
-      apiName: "reviewAttestations",
-      displayName: "reviewAttestations",
-      pluralDisplayName: "reviewAttestations",
+      apiName: "attestations",
+      displayName: "attestations",
+      pluralDisplayName: "attestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLexiconAttestation,
+    object: objDoctrineCommentary,
     metadata: {
-      apiName: "lexiconAttestationRef4",
-      displayName: "lexiconAttestationRef4",
-      pluralDisplayName: "lexiconAttestationRef4",
+      apiName: "commentary",
+      displayName: "commentary",
+      pluralDisplayName: "commentary",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCommentaryPublishedOnChannel = defineLink({
-  apiName: "commentaryPublishedOnChannel",
+export const linkReportConcerns = defineLink({
+  apiName: "reportConcerns",
   one: {
-    object: objDoctrineCommentary,
+    object: objWhistleblowerReport,
     metadata: {
-      apiName: "commentaries",
-      displayName: "commentaries",
-      pluralDisplayName: "commentaries",
+      apiName: "reports",
+      displayName: "reports",
+      pluralDisplayName: "reports",
       visibility: "NORMAL",
     },
   },
@@ -336,55 +400,63 @@ export const linkCommentaryPublishedOnChannel = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kataribePressTranslationToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kataribePressTranslationGovernedRecords",
+      displayName: "kataribePressTranslationGovernedRecords",
+      pluralDisplayName: "kataribePressTranslationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityChronicle,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kataribePressTranslationToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kataribePressTranslationDomainItems",
+      displayName: "kataribePressTranslationDomainItems",
+      pluralDisplayName: "kataribePressTranslationDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCommunityChronicle,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionDraftCommunityChronicle = defineCreateObjectAction({
   objectType: objCommunityChronicle,
   apiName: "draft-community-chronicle",
   displayName: "Draft Community Chronicle",
-  description: "Initiate a new quarterly community chronicle draft for a specified community site, setting draftedAt and marking isPublished as false.",
+  description: "Initiate a new quarterly community chronicle draft for a specified community site.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    chronicleTitle: reqStr(),
     communitySiteId: reqStr(),
     quarterLabel: reqStr(),
-    draftedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAttestChronicle = defineCreateObjectAction({
-  objectType: objCommunityChronicle,
-  apiName: "attest-chronicle",
-  displayName: "Attest Community Chronicle",
-  description: "Apply the communityChronicleAttestation lexicon to a chronicle draft, recording attestedAt and transitioning toward publication eligibility.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    communitySiteId: reqStr(),
-    quarterLabel: reqStr(),
-    draftedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitWhistleblowerReport = defineCreateObjectAction({
-  objectType: objWhistleblowerReport,
-  apiName: "submit-whistleblower-report",
-  displayName: "Submit Whistleblower Report",
-  description: "Create a new whistleblower report record through the chigiri.ipLicenseClaim channel, setting submittedAt and isReviewed to false.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reportCategory: reqStr(),
-    submittedAt: reqTs(),
-    isReviewed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +469,13 @@ export const actionPublishDoctrineCommentary = defineCreateObjectAction({
   objectType: objDoctrineCommentary,
   apiName: "publish-doctrine-commentary",
   displayName: "Publish Doctrine Commentary",
-  description: "Finalize and publish a doctrine commentary after passing musubi and Council gates, recording publishedAt and setting isWellbecoming.",
+  description: "Submit a doctrine commentary for publication through the kataribe press pipeline, subject to consent and channel gates.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    doctrineReference: reqStr(),
     commentaryTitle: reqStr(),
-    draftedAt: reqTs(),
+    doctrinalTradition: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,13 +488,70 @@ export const actionCompleteTranslationAttestation = defineCreateObjectAction({
   objectType: objTranslationRecord,
   apiName: "complete-translation-attestation",
   displayName: "Complete Translation Attestation",
-  description: "Apply the translationAttestation lexicon to a completed translation, recording translatedAt and setting isAttested to true.",
+  description: "Mark a translation record as formally attested after review completion.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sourceLanguage: reqStr(),
     targetLanguage: reqStr(),
-    sourceArtifactId: reqStr(),
+    sourceObjectId: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSubmitWhistleblowerReport = defineCreateObjectAction({
+  objectType: objWhistleblowerReport,
+  apiName: "submit-whistleblower-report",
+  displayName: "Submit Whistleblower Report",
+  description: "File a new whistleblower report through the chigiri.ipLicenseClaim channel.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportSummary: reqStr(),
+    submittedAt: reqTs(),
+    isAcknowledged: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivatePublicationChannel = defineCreateObjectAction({
+  objectType: objPublicationChannel,
+  apiName: "activate-publication-channel",
+  displayName: "Activate Publication Channel",
+  description: "Activate a publication channel for distribution of kataribe artifacts.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    channelName: reqStr(),
+    channelType: reqStr(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordLexiconAttestation = defineCreateObjectAction({
+  objectType: objLexiconAttestation,
+  apiName: "record-lexicon-attestation",
+  displayName: "Record Lexicon Attestation",
+  description: "Create a formal attestation binding a lexicon entry to a validated publication artifact.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    lexiconEntryId: reqStr(),
+    attestedAt: reqTs(),
+    isAttested: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

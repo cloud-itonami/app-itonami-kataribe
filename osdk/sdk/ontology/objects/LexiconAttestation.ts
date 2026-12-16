@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DoctrineCommentary } from './DoctrineCommentary.js';
-import type { WhistleblowerReport } from './WhistleblowerReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,32 @@ import type {
 
 export namespace LexiconAttestation {
   export type PropertyKeys =
+    | 'attestationCount'
     | 'attestedAt'
-    | 'attestedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
-    | 'lexiconName'
+    | 'isAttested'
+    | 'lexiconEntryId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly lexiconAttestation: $SingleLinkAccessor<DoctrineCommentary>;
-    readonly lexiconAttestationRef4: $SingleLinkAccessor<WhistleblowerReport>;
+    readonly attestations: DoctrineCommentary.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttestationCount'
+     */
+    readonly attestationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +52,9 @@ export namespace LexiconAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AttestedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestedBy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +88,27 @@ export namespace LexiconAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsAttested'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isAttested: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LexiconName'
+     *   display name: 'LexiconEntryId'
      */
-    readonly lexiconName: $PropType['string'] | undefined;
+    readonly lexiconEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface LexiconAttestation extends $ObjectTypeDefinition {
     strictProps: LexiconAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LexiconAttestation';
-    description: 'A formal attestation record tied to a specific lexicon (communityChronicleAttestation, translationAttestation, etc.) confirming compliance with governance gates.';
+    description: 'Formal attestation record binding a lexicon entry to a validated publication artifact.';
     displayName: 'Lexicon Attestation';
     icon: {
       type: 'blueprint';
@@ -141,19 +160,24 @@ export interface LexiconAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      lexiconAttestation: $ObjectMetadata.Link<DoctrineCommentary, false>;
-      lexiconAttestationRef4: $ObjectMetadata.Link<WhistleblowerReport, false>;
+      attestations: $ObjectMetadata.Link<DoctrineCommentary, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttestationCount'
+       */
+      attestationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +187,9 @@ export interface LexiconAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      attestedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +223,27 @@ export interface LexiconAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsAttested'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LexiconName'
+       *   display name: 'LexiconEntryId'
        */
-      lexiconName: $PropertyDef<'string', 'nullable', 'single'>;
+      lexiconEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
